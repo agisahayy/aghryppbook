@@ -1,44 +1,91 @@
-import { ArrowDown, ArrowRight, BookOpen, Instagram, Mail, Quote } from "lucide-react";
+import { ArrowRight, BookOpen, LockKeyhole } from "lucide-react";
+
+const books = [
+  {
+    id: "keep-your-world",
+    title: "KEEP YOUR WORLD",
+    description: "Sebuah ajakan untuk memahami pengaruh, persepsi, dan perilaku manusia—serta melihat dunia dengan kesadaran yang lebih jernih.",
+    price: "Segera hadir",
+    status: "Edisi perdana",
+    color: "cover-one",
+  },
+];
+
+function Cover({ title, color }: { title: string; color: string }) {
+  return (
+    <div className={`book-cover ${color}`}>
+      <span className="cover-kicker">AGHRYPP BOOKS / 001</span>
+      <strong>{title.split(" ").map((word, i) => <span key={word} className={i === 1 ? "serif-word" : ""}>{word}</span>)}</strong>
+      <span className="cover-author">A G H R Y P P</span>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <main>
-      <nav className="nav wrap">
-        <a className="brand" href="#" aria-label="Aghrypp Books home"><span className="brand-mark">A.</span><span>AGHRYPP<span className="muted"> BOOKS</span></span></a>
-        <div className="nav-links"><a href="#books">The Books</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-        <a className="nav-cta" href="#books">Explore <ArrowRight size={14}/></a>
-      </nav>
+      <header className="site-header">
+        <a className="logo" href="#"><span className="logo-mark">A.</span><span>AGHRYPP</span></a>
+        <nav><a href="#books">Katalog</a><a href="#about">Tentang</a><a href="#contact">Kontak</a></nav>
+        <a className="header-button" href="#books">Jelajahi buku <ArrowRight size={15}/></a>
+      </header>
 
-      <section className="hero wrap">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-line"/> INDEPENDENT BOOKS · BY AGHRYPP</p>
-          <h1>READ BEYOND<br/><em>THE SURFACE.</em></h1>
-          <p className="hero-desc">A space for ideas that challenge what you know, question what you see, and change the way you understand your world.</p>
-          <div className="hero-actions"><a className="button button-light" href="#books">Discover the collection <ArrowRight size={16}/></a><a className="text-link" href="#about">Our philosophy <ArrowDown size={14}/></a></div>
-          <div className="hero-note"><span className="dot"/> A LIBRARY FOR THE CURIOUS MIND</div>
+      <section className="hero">
+        <div className="hero-inner">
+          <p className="eyebrow"><span/> INDEPENDENT PUBLISHING HOUSE</p>
+          <h1>Stories that<br/><em>stay with you.</em></h1>
+          <p className="hero-copy">Ruang baca digital untuk gagasan, perspektif, dan karya tulis Aghrypp. Temukan buku yang mengajakmu berpikir lebih dalam.</p>
+          <a className="primary-button" href="#books">Temukan buku <ArrowRight size={16}/></a>
+          <p className="hero-footnote"><BookOpen size={14}/> BACA. RENUNGKAN. PAHAMI.</p>
         </div>
-        <div className="hero-art" aria-label="Abstract book cover artwork">
-          <div className="art-glow"/>
-          <div className="art-frame"><div className="art-top">A G H R Y P P&nbsp; / &nbsp;001</div><div className="art-center"><span className="art-small">A BOOK ABOUT</span><strong>KEEP<br/><i>YOUR</i><br/>WORLD</strong><span className="art-rule"/><span className="art-author">AGHRYPP</span></div><div className="art-bottom"><span>THOUGHT · AWARENESS · PERSPECTIVE</span><span>2026</span></div></div>
-          <span className="art-caption">VOL. 01 — THE FIRST EDITION</span>
+        <div className="hero-showcase">
+          <div className="showcase-glow"/>
+          <div className="showcase-book">
+            <span className="showcase-top">AGHRYPP BOOKS · FIRST EDITION</span>
+            <div className="showcase-title">KEEP<br/><i>YOUR</i><br/>WORLD</div>
+            <span className="showcase-line"/>
+            <span className="showcase-bottom">A BOOK BY AGHRYPP</span>
+          </div>
+          <span className="showcase-caption">01 — THE FIRST CHAPTER</span>
         </div>
       </section>
 
-      <section className="ticker"><div>THINK DEEPLY <span>✳</span> QUESTION EVERYTHING <span>✳</span> KEEP YOUR WORLD <span>✳</span> THINK DEEPLY <span>✳</span> QUESTION EVERYTHING <span>✳</span></div></section>
+      <div className="marquee"><span>READ WITH PURPOSE</span><b>✳</b><span>THINK INDEPENDENTLY</span><b>✳</b><span>KEEP YOUR WORLD</span><b>✳</b><span>READ WITH PURPOSE</span></div>
 
-      <section id="books" className="books-section wrap">
-        <div className="section-heading"><div><p className="eyebrow">01 / THE COLLECTION</p><h2>Ideas worth <em>keeping.</em></h2></div><p className="section-aside">Carefully written. Intentionally designed.<br/>Made to be read with an open mind.</p></div>
-        <article className="book-card">
-          <div className="book-visual"><div className="book-cover"><span className="cover-index">AGHRYPP BOOKS&nbsp; / &nbsp;001</span><div className="cover-title">KEEP<br/><i>YOUR</i><br/>WORLD</div><div className="cover-bottom"><span>AN INVITATION TO SEE DIFFERENTLY</span><b>AGHRYPP</b></div></div></div>
-          <div className="book-info"><p className="eyebrow">FEATURED TITLE · 001</p><h3>Keep Your<br/><em>World.</em></h3><p className="book-description">The world is not always what it appears to be. Explore the patterns behind influence, perception, and human behavior — then learn to see with a clearer mind.</p><div className="book-meta"><span>GENRE</span><b>Psychology · Self-awareness</b><span>FORMAT</span><b>Digital book · Online reading</b><span>AUTHOR</span><b>Aghrypp</b></div><a className="button button-outline" href="#preview">Explore the book <ArrowRight size={16}/></a><p className="availability">FIRST EDITION <span/> COMING SOON</p></div>
-        </article>
+      <section id="books" className="catalog section-wrap">
+        <div className="section-head">
+          <div><p className="eyebrow">01 / THE LIBRARY</p><h2>Jelajahi <em>karya.</em></h2></div>
+          <p className="section-note">Koleksi buku pilihan dari Aghrypp.<br/>Karya baru akan ditambahkan secara berkala.</p>
+        </div>
+        <div className="book-grid">
+          {books.map((book) => (
+            <article className="book-card" key={book.id}>
+              <Cover title={book.title} color={book.color}/>
+              <div className="book-details">
+                <span className="book-status">{book.status}</span>
+                <h3>{book.title}</h3>
+                <p>{book.description}</p>
+                <div className="book-bottom"><span>{book.price}</span><a href="#preview">Lihat detail <ArrowRight size={14}/></a></div>
+              </div>
+            </article>
+          ))}
+          <div className="coming-card"><div className="coming-icon"><BookOpen size={22}/></div><p className="eyebrow">NEXT ON THE SHELF</p><h3>Ruang untuk<br/><em>karya berikutnya.</em></h3><p>Koleksi baru akan muncul di sini saat admin menerbitkannya.</p><span className="coming-tag">COMING SOON</span></div>
+        </div>
       </section>
 
-      <section id="preview" className="quote-section"><div className="quote-inner"><Quote size={26} strokeWidth={1}/><p>“The first step to understanding your world is learning to question the one you were given.”</p><span>— AGHRYPP</span></div></section>
+      <section id="preview" className="reading-note">
+        <div className="reading-note-inner"><LockKeyhole size={22}/><p>Setiap buku dirancang untuk dibaca langsung melalui ruang baca digital AGHRYPP BOOKS.</p><span>YOUR PRIVATE READING SPACE</span></div>
+      </section>
 
-      <section id="about" className="about-section wrap"><p className="eyebrow">02 / THE PHILOSOPHY</p><div className="about-grid"><h2>Not just pages.<br/><em>A different perspective.</em></h2><div><p>AGHRYPP BOOKS is an independent publishing space built around one simple belief: ideas should make us think. Every title is an invitation to pause, question assumptions, and understand the world with greater awareness.</p><p className="about-sign">Read consciously. Think independently.</p></div></div></section>
+      <section id="about" className="about section-wrap">
+        <p className="eyebrow">02 / OUR PHILOSOPHY</p>
+        <div className="about-content"><h2>Bukan sekadar<br/><em>membaca kata.</em></h2><div><p>AGHRYPP BOOKS adalah rumah bagi karya dan pemikiran. Kami percaya sebuah buku tidak hanya menyampaikan informasi, tetapi juga membuka cara pandang baru.</p><p className="signature">Read consciously. Think independently.</p></div></div>
+      </section>
 
-      <footer id="contact" className="footer"><div className="wrap footer-main"><div><a className="brand" href="#"><span className="brand-mark">A.</span><span>AGHRYPP<span className="muted"> BOOKS</span></span></a><p className="footer-tag">A WORLD OF IDEAS.<br/>A SPACE OF YOUR OWN.</p></div><div className="footer-right"><p className="eyebrow">STAY IN THE LOOP</p><a href="mailto:hello@aghryppbooks.com">hello@aghryppbooks.com <ArrowRight size={15}/></a><p className="footer-small">Follow the journey and discover what’s next.</p></div></div><div className="wrap footer-bottom"><span>© 2026 AGHRYPP BOOKS</span><span>INDEPENDENTLY PUBLISHED BY AGHRYPP</span><span>MADE FOR THE CURIOUS.</span></div></footer>
+      <footer id="contact">
+        <div className="footer-main"><a className="logo" href="#"><span className="logo-mark">A.</span><span>AGHRYPP BOOKS</span></a><div><p className="eyebrow">GET IN TOUCH</p><a href="mailto:hello@aghryppbooks.com">hello@aghryppbooks.com <ArrowRight size={14}/></a></div></div>
+        <div className="footer-bottom"><span>© 2026 AGHRYPP BOOKS</span><span>INDEPENDENTLY PUBLISHED BY AGHRYPP</span><span>MADE FOR THE CURIOUS.</span></div>
+      </footer>
     </main>
   );
 }
